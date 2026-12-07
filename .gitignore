@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# Build & cache outputs
+dist/
+build/
+.turbo/
+.cache/
+coverage/
+*.tsbuildinfo
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Keys & certs (OIDC)
+*.pem
+*.key
+
+# Logs & temp
+logs/
+*.log
+tmp/
+temp/
+
+# Editors & OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*.local
+.DS_Store
+Thumbs.db

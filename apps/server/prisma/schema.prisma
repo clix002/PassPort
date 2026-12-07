@@ -1,0 +1,53 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id            String     @id @default(uuid())
+  email         String     @unique
+  passwordHash  String?    @map("password_hash")
+  name          String
+  emailVerified Boolean    @default(false) @map("email_verified")
+  githubId      String?    @unique @map("github_id")
+  createdAt     DateTime   @default(now()) @map("created_at")
+  roles         UserRole[]
+
+  @@map("users")
+}
+
+model Role {
+  id          String     @id @default(uuid())
+  name        String     @unique
+  permissions String[]
+  users       UserRole[]
+
+  @@map("roles")
+}
+
+model UserRole {
+  id     String @id @default(uuid())
+  userId String @map("user_id")
+  roleId String @map("role_id")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role Role @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, roleId])
+  @@map("user_roles")
+}
+
+model OAuthClient {
+  id           String   @id
+  secretHash   String   @map("secret_hash")
+  name         String
+  redirectUris String[] @map("redirect_uris")
+  grantTypes   String[] @map("grant_types")
+  scopes       String[]
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  @@map("oauth_clients")
+}
